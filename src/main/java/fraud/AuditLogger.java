@@ -52,15 +52,10 @@ public class AuditLogger {
     }
 
     private static Level levelFor(Event event) {
-        switch (event) {
-            case REJECTED:
-            case AI_FAILURE:
-                return Level.SEVERE;
-            case SUSPICIOUS:
-            case REVIEW_REQUIRED:
-                return Level.WARNING;
-            default:
-                return Level.INFO;
-        }
+        return switch (event) {
+            case REJECTED, AI_FAILURE -> Level.SEVERE;
+            case SUSPICIOUS, REVIEW_REQUIRED -> Level.WARNING;
+            default -> Level.INFO;
+        };
     }
 }
