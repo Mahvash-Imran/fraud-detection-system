@@ -81,13 +81,10 @@ public class FraudDetectionService {
     }
 
     private static AuditLogger.Event eventFor(Decision decision) {
-        switch (decision) {
-            case SUSPICIOUS:
-                return AuditLogger.Event.SUSPICIOUS;
-            case REVIEW_REQUIRED:
-                return AuditLogger.Event.REVIEW_REQUIRED;
-            default:
-                return AuditLogger.Event.SAFE;
-        }
+        return switch (decision) {
+            case SUSPICIOUS -> AuditLogger.Event.SUSPICIOUS;
+            case REVIEW_REQUIRED -> AuditLogger.Event.REVIEW_REQUIRED;
+            case SAFE -> AuditLogger.Event.SAFE;
+        };
     }
 }

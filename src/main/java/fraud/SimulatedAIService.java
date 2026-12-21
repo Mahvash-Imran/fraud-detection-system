@@ -3,8 +3,6 @@ package fraud;
 /** Simulated AI model: same risk logic as the original code, with named constants. */
 public class SimulatedAIService implements AIService {
     static final double VERY_HIGH_AMOUNT = 150_000;
-    static final double HIGH_AMOUNT = 100_000;
-    static final double LARGE_TRANSFER_AMOUNT = 50_000;
 
     static final double VERY_HIGH_RISK = 0.95;
     static final double UNKNOWN_LOCATION_RISK = 0.90;
@@ -18,10 +16,10 @@ public class SimulatedAIService implements AIService {
         if (amount > VERY_HIGH_AMOUNT) {
             return VERY_HIGH_RISK;
         }
-        if (amount > HIGH_AMOUNT) {
+        if (amount > FraudRules.UNUSUAL_AMOUNT_THRESHOLD) {
             return HIGH_RISK;
         }
-        if (amount > LARGE_TRANSFER_AMOUNT && transaction.hasType(FraudRules.TRANSFER)) {
+        if (amount > FraudRules.LARGE_TRANSFER_THRESHOLD && transaction.hasType(FraudRules.TRANSFER)) {
             return LARGE_TRANSFER_RISK;
         }
         if (transaction.hasLocation(FraudRules.UNKNOWN_LOCATION)) {

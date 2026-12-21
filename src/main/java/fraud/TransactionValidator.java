@@ -26,7 +26,7 @@ public class TransactionValidator {
         requireText(accountNumber, "accountNumber", "Account number");
         if (!ACCOUNT_FORMAT.matcher(accountNumber).matches()) {
             throw new InvalidTransactionException("accountNumber",
-                    "Account number '" + accountNumber + "' must be ACC followed by 4 to 10 digits.");
+                    "Account number must be ACC followed by 4 to 10 digits.");
         }
     }
 
